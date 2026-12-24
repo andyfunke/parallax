@@ -326,3 +326,46 @@ def review(ticket, revision, evidence, epoch):
     except (AttributeError, KeyError, TypeError, ValueError):
         causal = 'HOLD'
     return dict(decision, causal=causal, verdict=combine([causal, decision['verdict']]))
+
+
+def runner_review(ticket, revision, operator, evidence, execution=None):
+    """Ada's settled review. A host journal takes precedence over a snapshot."""
+    decision = checkpoint(ticket, revision, evidence)
+    held = dict(decision, causal='HOLD', verdict=combine(['HOLD', decision['verdict']]))
+    if not decision['trace']:
+        return held
+    if not operator or evidence.get('operator') != operator:
+        return dict(verdict='HOLD', causal='HOLD', trajectory='OBSERVE',
+                    trace={}, reason='wrong operator')
+    try:
+        journal = execution if execution is not None else evidence['execution']
+        plan = journal['plan']
+        if not isinstance(plan, dict) or any(
+                not isinstance(pair, (list, tuple)) or len(pair) != 2
+                for pair in plan.values()):
+            raise ValueError()
+        epoch = Epoch(ticket, revision, plan)
+        sealed = False
+        for event in journal['events']:
+            if event == 'seal' and not sealed:
+                epoch.seal()
+                sealed = True
+            elif event == 'invalidate':
+                epoch.invalidate()
+            else:
+                epoch.observe(**event)
+        return review(ticket, revision, evidence, epoch)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return dict(held, reason='missing or conflicting execution journal')
+
+
+def decision_receipt(frame, decision, advice):
+    """Ada records a disposition separately from the recipient's actual effect."""
+    if (not frame.get('ticket') or decision.get('ticket') != frame['ticket']
+            or not decision.get('decision') or not decision.get('evidence')):
+        raise ValueError('unbound Ada disposition')
+    fields = ('ticket', 'revision', 'operator', 'address', 'attempt', 'run',
+              'scope', 'identity', 'caller_ticket', 'selection', 'observation')
+    return dict(schema='ada.receipt/v1', actor='lovelace',
+                occurrence={k: frame[k] for k in fields if k in frame},
+                effect=frame.get('result'), disposition=decision, parallax=advice)
