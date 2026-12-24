@@ -1,5 +1,7 @@
 # Ada casts Parallax
 
+See the [contract register](CONTRACTS.md) for Ada’s receipt and runner obligations.
+
 Ada uses Parallax to decide whether a successful procedure deserves credit. A worker can make progress twice and still choose a method worth 40 when another was worth 70. The [replay](replay.json) shows why Ada can protect Flow and withhold reinforcement at the same time.
 
 Parallax is a read-only Python library. Ada chooses the continuation. Horus controls dispatch and release. The host authenticates observations and records any reinforcement exactly once.
