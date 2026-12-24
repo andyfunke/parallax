@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chiron-parallax"
+version = "0.1.0"
+description = "Ada’s causal observation and reinforcement checks for Chiron"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/andyfunke/parallax"
+
+[tool.setuptools]
+py-modules = ["parallax", "panoptic"]

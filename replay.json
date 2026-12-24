@@ -1,0 +1,219 @@
+{
+  "plan": {
+    "root": {
+      "children": [
+        "x",
+        "y"
+      ],
+      "recipient": "root-reader",
+      "selected": "A",
+      "alternatives": [
+        "A",
+        "B"
+      ],
+      "bounds": {
+        "A": [
+          40,
+          40
+        ],
+        "B": [
+          70,
+          70
+        ]
+      },
+      "probability": [
+        900,
+        900
+      ],
+      "floor": 800,
+      "tolerance": 0,
+      "model": true
+    },
+    "x": {
+      "children": [
+        "z"
+      ],
+      "recipient": "x-reader",
+      "selected": "A",
+      "alternatives": [
+        "A",
+        "B"
+      ],
+      "bounds": {
+        "A": [
+          70,
+          70
+        ],
+        "B": [
+          70,
+          70
+        ]
+      },
+      "probability": [
+        800,
+        900
+      ],
+      "floor": 800,
+      "tolerance": 0,
+      "model": true
+    },
+    "y": {
+      "children": [
+        "z"
+      ],
+      "recipient": "y-reader",
+      "selected": "A",
+      "alternatives": [
+        "A",
+        "B"
+      ],
+      "bounds": {
+        "A": [
+          70,
+          70
+        ],
+        "B": [
+          70,
+          70
+        ]
+      },
+      "probability": [
+        800,
+        900
+      ],
+      "floor": 800,
+      "tolerance": 0,
+      "model": true
+    },
+    "z": {
+      "children": [],
+      "recipient": "z-reader",
+      "selected": "A",
+      "alternatives": [
+        "A",
+        "B"
+      ],
+      "bounds": {
+        "A": [
+          70,
+          70
+        ],
+        "B": [
+          70,
+          70
+        ]
+      },
+      "probability": [
+        800,
+        900
+      ],
+      "floor": 800,
+      "tolerance": 0,
+      "model": true
+    }
+  },
+  "receipts": [
+    {
+      "node": "root",
+      "revision": "v1",
+      "recipient": "root-reader",
+      "action": "A",
+      "children": [
+        "x",
+        "y"
+      ],
+      "hit": true,
+      "join": true,
+      "verified": true
+    },
+    {
+      "node": "x",
+      "revision": "v1",
+      "recipient": "x-reader",
+      "action": "A",
+      "children": [
+        "z"
+      ],
+      "hit": true,
+      "join": true,
+      "verified": true
+    },
+    {
+      "node": "y",
+      "revision": "v1",
+      "recipient": "y-reader",
+      "action": "A",
+      "children": [
+        "z"
+      ],
+      "hit": true,
+      "join": true,
+      "verified": true
+    },
+    {
+      "node": "z",
+      "revision": "v1",
+      "recipient": "z-reader",
+      "action": "A",
+      "children": [],
+      "hit": true,
+      "join": true,
+      "verified": true
+    }
+  ],
+  "revision": "v1",
+  "root": "root",
+  "result": {
+    "verdict": "FAIL",
+    "trace": {
+      "z": {
+        "receipt": "PASS",
+        "hit": "PASS",
+        "join": "PASS",
+        "model": "PASS",
+        "reliability": "PASS",
+        "regret": "PASS",
+        "children": {},
+        "verdict": "PASS"
+      },
+      "x": {
+        "receipt": "PASS",
+        "hit": "PASS",
+        "join": "PASS",
+        "model": "PASS",
+        "reliability": "PASS",
+        "regret": "PASS",
+        "children": {
+          "z": "PASS"
+        },
+        "verdict": "PASS"
+      },
+      "y": {
+        "receipt": "PASS",
+        "hit": "PASS",
+        "join": "PASS",
+        "model": "PASS",
+        "reliability": "PASS",
+        "regret": "PASS",
+        "children": {
+          "z": "PASS"
+        },
+        "verdict": "PASS"
+      },
+      "root": {
+        "receipt": "PASS",
+        "hit": "PASS",
+        "join": "PASS",
+        "model": "PASS",
+        "reliability": "PASS",
+        "regret": "FAIL",
+        "children": {
+          "x": "PASS",
+          "y": "PASS"
+        },
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "trajectory": "FLOW"
+}
